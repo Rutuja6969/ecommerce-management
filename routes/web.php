@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductVariantController;
 use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\CouponController;
 
 /*
 |--------------------------------------------------------------------------
@@ -36,10 +37,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
     // Protected Admin Routes
     Route::middleware(['auth', 'admin'])->group(function () {
 
-        // Dashboard
-        Route::get('/dashboard', function () {
-            return view('admin.dashboard');
-        })->name('dashboard');
+       // Dashboard
+Route::get('/dashboard', [
+    \App\Http\Controllers\Admin\DashboardController::class,
+    'index'
+])->name('dashboard');
 
         // Logout
         Route::post('/logout', [AuthController::class, 'logout'])
@@ -76,5 +78,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             });
             Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])
     ->name('orders.status');
+    Route::resource('coupons', CouponController::class)
+    ->except(['show']);
 
 });

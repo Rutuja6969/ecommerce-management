@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\AddressController;
 use App\Http\Controllers\Api\PaymentController;
+use App\Http\Controllers\Api\CouponController;
 
 Route::prefix('v1')->group(function () {
 
@@ -50,6 +51,8 @@ Route::prefix('v1')->group(function () {
         // Customer Payments
         Route::post('/orders/{id}/pay', [PaymentController::class, 'pay']);
         Route::get('/orders/{id}/payments', [PaymentController::class, 'history']);
+
+        Route::post('/coupons/apply', [CouponController::class, 'apply']);
 
     });
 
