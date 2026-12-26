@@ -63,6 +63,8 @@ Email: admin@example.com
 
 Password: Admin@123
 
+Customer: customer1@example.com / Customer@123
+
 ## API Authentication
 
 Use the token received from the login API.
